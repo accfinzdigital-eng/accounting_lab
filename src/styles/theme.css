@@ -1,0 +1,25 @@
+﻿:root {
+  /* Light Theme - Crisp Corporate Slate & Navy */
+  --bg-main: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --color-primary: #0F2942;
+  --color-secondary: #1E4E68;
+  --color-accent: #EA580C;
+  --color-highlight: #FEF3C7;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --border-color: #E2E8F0;
+}
+
+.dark {
+  /* Dark Theme - Deep Midnight Navy & Fintech Amber */
+  --bg-main: #090E17;
+  --bg-card: #111A2B;
+  --color-primary: #1E3A5F;
+  --color-secondary: #2B547E;
+  --color-accent: #F97316;
+  --color-highlight: #1E293B;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --border-color: #1E293B;
+}

@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+
+}
+
+model Role {
+  id          Int         @id @default(autoincrement())
+  roleName    String      @unique @map("role_name")
+  permissions Json
+  users       AdminUser[]
+
+  @@map("roles")
+}
+
+model AdminUser {
+  id           Int           @id @default(autoincrement())
+  fullName     String        @map("full_name")
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  roleId       Int           @map("role_id")
+  status       String        @default("ACTIVE")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  role         Role          @relation(fields: [roleId], references: [id])
+  blogPosts    BlogPost[]
+  activityLogs ActivityLog[]
+
+  @@map("admin_users")
+}
+
+model Service {
+  id               Int      @id @default(autoincrement())
+  serviceName      String   @map("service_name")
+  slug             String   @unique
+  shortDescription String   @map("short_description")
+  fullDescription  String   @map("full_description") @db.Text
+  imageUrl         String?  @map("image_url")
+  status           String   @default("PUBLISHED")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("services")
+}
+
+model Industry {
+  id           Int     @id @default(autoincrement())
+  industryName String  @map("industry_name")
+  slug         String  @unique
+  description  String  @db.Text
+  imageUrl     String? @map("image_url")
+  status       String  @default("PUBLISHED")
+
+  @@map("industries")
+}
+
+model Enquiry {
+  id           Int      @id @default(autoincrement())
+  fullName     String   @map("full_name")
+  businessName String?  @map("business_name")
+  email        String
+  phone        String
+  subject      String
+  message      String   @db.Text
+  status       String   @default("NEW")
+  adminNotes   String?  @map("admin_notes") @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("enquiries")
+}
+
+model ConsultationRequest {
+  id                     Int      @id @default(autoincrement())
+  fullName               String   @map("full_name")
+  businessName           String   @map("business_name")
+  email                  String
+  phone                  String
+  businessType           String   @map("business_type")
+  requiredService        String   @map("required_service")
+  preferredContactMethod String   @map("preferred_contact_method")
+  additionalInformation  String?  @map("additional_information") @db.Text
+  status                 String   @default("NEW")
+  createdAt              DateTime @default(now()) @map("created_at")
+
+  @@map("consultation_requests")
+}
+
+model BlogCategory {
+  id           Int        @id @default(autoincrement())
+  categoryName String     @map("category_name")
+  slug         String     @unique
+  description  String?    @db.Text
+  posts        BlogPost[]
+
+  @@map("blog_categories")
+}
+
+model BlogPost {
+  id             Int          @id @default(autoincrement())
+  title          String
+  slug           String       @unique
+  excerpt        String       @db.Text
+  content        String       @db.Text
+  featuredImage  String?      @map("featured_image")
+  categoryId     Int          @map("category_id")
+  authorId       Int          @map("author_id")
+  seoTitle       String?      @map("seo_title")
+  seoDescription String?      @map("seo_description")
+  status         String       @default("DRAFT")
+  publishedAt    DateTime?    @map("published_at")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+  category       BlogCategory @relation(fields: [categoryId], references: [id])
+  author         AdminUser    @relation(fields: [authorId], references: [id])
+
+  @@map("blog_posts")
+}
+
+model Testimonial {
+  id             Int      @id @default(autoincrement())
+  clientName     String   @map("client_name")
+  businessName   String   @map("business_name")
+  testimonial    String   @db.Text
+  imageUrl       String?  @map("image_url")
+  approvalStatus String   @default("PENDING") @map("approval_status")
+  displayOrder   Int      @default(0) @map("display_order")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("testimonials")
+}
+
+model WebsiteSetting {
+  id           Int      @id @default(autoincrement())
+  settingKey   String   @unique @map("setting_key")
+  settingValue String   @map("setting_value") @db.Text
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("website_settings")
+}
+
+model ContactInformation {
+  id               Int     @id @default(autoincrement())
+  email            String
+  phone            String
+  whatsappNumber   String? @map("whatsapp_number")
+  address          String? @db.Text
+  facebookUrl      String? @map("facebook_url")
+  linkedinUrl      String? @map("linkedin_url")
+  otherSocialLinks Json?   @map("other_social_links")
+
+  @@map("contact_information")
+}
+
+model ActivityLog {
+  id          Int       @id @default(autoincrement())
+  adminId     Int       @map("admin_id")
+  action      String
+  description String    @db.Text
+  createdAt   DateTime  @default(now()) @map("created_at")
+  admin       AdminUser @relation(fields: [adminId], references: [id])
+
+  @@map("activity_logs")
+}
