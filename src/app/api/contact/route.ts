@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
 interface ContactPayload {
   fullName?: unknown;
@@ -38,18 +39,46 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const gmailUser = process.env.GMAIL_USER;
+    const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+    const notifyTo = process.env.NOTIFICATION_TO_EMAIL || gmailUser || "accfinz.digital@gmail.com";
+
+    if (!gmailUser || !gmailAppPassword) {
+      console.error("[Accounting Lab Contact] Missing GMAIL_USER or GMAIL_APP_PASSWORD");
+      return NextResponse.json(
+        { error: "Email service is not configured on the server." },
+        { status: 500 }
+      );
+    }
+
     const referenceId = `CNT-${Date.now().toString(36).toUpperCase()}`;
     const submittedAt = new Date().toISOString();
 
-    console.log("[Accounting Lab Contact Inquiry]", {
-      referenceId,
-      submittedAt,
-      fullName,
-      email,
-      phone,
-      companyName,
-      subject,
-      message,
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: gmailUser,
+        pass: gmailAppPassword,
+      },
+    });
+
+    await transporter.sendMail({
+      from: `"Accounting Lab Contact" <${gmailUser}>`,
+      to: notifyTo,
+      replyTo: email,
+      subject: `[${referenceId}] ${subject} — ${fullName}`,
+      text: [
+        `Reference ID: ${referenceId}`,
+        `Submitted At: ${submittedAt}`,
+        `Name: ${fullName}`,
+        `Email: ${email}`,
+        `Phone: ${phone || "N/A"}`,
+        `Company: ${companyName || "N/A"}`,
+        `Subject: ${subject}`,
+        "",
+        "Message:",
+        message,
+      ].join("\n"),
     });
 
     return NextResponse.json(
@@ -57,14 +86,15 @@ export async function POST(req: NextRequest) {
         ok: true,
         referenceId,
         submittedAt,
-        message: "Contact inquiry received by Accounting Lab.",
+        message: "Contact inquiry received and email notification sent.",
       },
       { status: 201 }
     );
-  } catch {
+  } catch (err) {
+    console.error("[Accounting Lab Contact Error]", err);
     return NextResponse.json(
-      { error: "Invalid request payload. Please check your form inputs and try again." },
-      { status: 400 }
+      { error: "Failed to send contact inquiry. Please try again." },
+      { status: 500 }
     );
   }
 }
