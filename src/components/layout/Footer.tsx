@@ -1,8 +1,9 @@
-﻿import Link from 'next/link';
-import { Globe } from 'lucide-react';
+import Link from 'next/link';
+import { Globe, MessageCircle } from 'lucide-react';
 
 export const SOCIAL_LINKS = {
   facebook: 'https://web.facebook.com/AccountingLab/',
+  whatsapp: 'https://wa.me/94777440265',
 };
 
 export default function Footer() {
@@ -21,7 +22,7 @@ export default function Footer() {
           <p className="text-sm text-[var(--text-muted)] leading-relaxed">
             Your Virtual Finance Department. Cloud accounting, bookkeeping, payroll, and financial reporting for startups and SMEs in Sri Lanka.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-2">
             <a
               href={SOCIAL_LINKS.facebook}
               target="_blank"
@@ -31,6 +32,16 @@ export default function Footer() {
             >
               <Globe size={15} />
               <span>Facebook</span>
+            </a>
+            <a
+              href={SOCIAL_LINKS.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with Accounting Lab on WhatsApp"
+              className="inline-flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)] hover:border-[var(--color-accent)] transition-colors"
+            >
+              <MessageCircle size={15} />
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>

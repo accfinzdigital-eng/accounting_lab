@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, FormEvent } from "react";
 import Link from "next/link";
@@ -30,7 +30,7 @@ const contactDetails = [
   },
   {
     label: "Phone",
-    value: "070 112 8339",
+    value: "077 744 0265",
     sub: "Call or WhatsApp during business hours",
     icon: Phone,
   },
