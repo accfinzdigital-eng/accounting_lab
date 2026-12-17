@@ -228,7 +228,7 @@ export default function HomePage() {
             <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)]">
               How AccountingLab Works
             </p>
-            <h2 className="font-[family-name:var(--font-manrope)] font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight">
+            <h2 className="font-[family-name:var(--font-jakarta)] font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight">
               Calm, Organized Numbers Every Single Month
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
@@ -254,7 +254,7 @@ export default function HomePage() {
                 <span className="text-xs font-bold tracking-widest text-[var(--color-accent)]">
                   {s.code}
                 </span>
-                <h3 className="font-[family-name:var(--font-manrope)] font-bold text-xl">
+                <h3 className="font-[family-name:var(--font-jakarta)] font-bold text-xl">
                   {s.title}
                 </h3>
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">{s.desc}</p>
@@ -283,7 +283,7 @@ export default function HomePage() {
       <section className="border-t border-[var(--border-color)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 space-y-14">
           <blockquote className="max-w-3xl space-y-4">
-            <p className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl leading-snug tracking-tight">
+            <p className="font-[family-name:var(--font-jakarta)] font-bold text-2xl sm:text-3xl leading-snug tracking-tight">
               &ldquo;AccountingLab gave our growing team clear monthly numbers and dependable bookkeeping without the overhead of an in-house finance department.&rdquo;
             </p>
             <footer className="text-sm text-[var(--text-muted)]">
@@ -293,7 +293,7 @@ export default function HomePage() {
 
           <div className="rounded-2xl bg-[var(--color-primary)] text-[var(--color-primary-fg)] px-7 py-10 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-xl">
-              <h2 className="font-[family-name:var(--font-manrope)] font-extrabold text-2xl sm:text-3xl">
+              <h2 className="font-[family-name:var(--font-jakarta)] font-extrabold text-2xl sm:text-3xl">
                 Ready to simplify your business finances?
               </h2>
               <p className="text-sm opacity-85">

@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
             <span>Privacy Policy • Accounting Lab</span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-manrope)] font-bold text-3xl sm:text-4xl tracking-tight">
+          <h1 className="font-[family-name:var(--font-jakarta)] font-bold text-3xl sm:text-4xl tracking-tight">
             Privacy Policy
           </h1>
 
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
               key={sec.title}
               className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-7 space-y-2"
             >
-              <h2 className="font-[family-name:var(--font-manrope)] font-bold text-lg sm:text-xl">
+              <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-lg sm:text-xl">
                 {sec.title}
               </h2>
               <p className="text-sm text-[var(--text-muted)] leading-relaxed">{sec.body}</p>

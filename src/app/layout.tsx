@@ -19,7 +19,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 const arimo = Arimo({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-arimo",
+  variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${inter.variable} ${plusJakarta.variable} ${arimo.variable}`}
     >
-      <body className="font-[family-name:var(--font-inter)] antialiased bg-[var(--bg-main)] text-[var(--text-main)] transition-colors duration-200">
+      <body className="font-[family-name:var(--font-jakarta)] antialiased bg-[var(--bg-main)] text-[var(--text-main)] transition-colors duration-200">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

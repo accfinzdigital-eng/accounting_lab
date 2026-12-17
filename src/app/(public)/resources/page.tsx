@@ -58,7 +58,7 @@ const guides = [
 
 export default function ResourcesPage() {
   return (
-    <div className="relative pb-20 overflow-x-clip font-arimo">
+    <div className="relative pb-20 overflow-x-clip font-[family-name:var(--font-jakarta)]">
       {/* Blurred Small & Big Moving Action Circles Background */}
       <div
         aria-hidden="true"

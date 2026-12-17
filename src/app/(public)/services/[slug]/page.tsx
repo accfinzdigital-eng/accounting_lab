@@ -46,7 +46,7 @@ export default async function ServiceDetailPage({
             <span className="text-[var(--text-muted)]">• {service.tag}</span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-manrope)] font-bold text-3xl sm:text-5xl leading-[1.12] tracking-tight">
+          <h1 className="font-[family-name:var(--font-jakarta)] font-bold text-3xl sm:text-5xl leading-[1.12] tracking-tight">
             {service.name}
           </h1>
 
@@ -68,7 +68,7 @@ export default async function ServiceDetailPage({
         {/* 2. KEY BENEFITS & SERVICE SCOPE */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-up-delay-1">
           <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-8 space-y-5 transition-all duration-300 hover:shadow-md">
-            <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl">
+            <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-2xl">
               Key Benefits
             </h2>
             <ul className="space-y-3.5">
@@ -82,7 +82,7 @@ export default async function ServiceDetailPage({
           </div>
 
           <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-8 space-y-5 transition-all duration-300 hover:shadow-md">
-            <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl">
+            <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-2xl">
               Service Scope
             </h2>
             <ul className="divide-y divide-[var(--border-color)]">
@@ -102,7 +102,7 @@ export default async function ServiceDetailPage({
         {/* 3. SUITABLE BUSINESS TYPES & FAQs */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-up-delay-2">
           <div className="lg:col-span-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-8 space-y-4">
-            <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl">
+            <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-2xl">
               Suitable Business Types
             </h2>
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -120,7 +120,7 @@ export default async function ServiceDetailPage({
           <div className="lg:col-span-7 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-8 space-y-5">
             <div className="flex items-center gap-2 text-[var(--color-accent)]">
               <HelpCircle size={20} />
-              <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl text-[var(--text-main)]">
+              <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-2xl text-[var(--text-main)]">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -131,7 +131,7 @@ export default async function ServiceDetailPage({
                   key={faq.q}
                   className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] p-4 sm:p-5 space-y-1.5"
                 >
-                  <h3 className="font-[family-name:var(--font-manrope)] font-bold text-sm sm:text-base">
+                  <h3 className="font-[family-name:var(--font-jakarta)] font-bold text-sm sm:text-base">
                     {faq.q}
                   </h3>
                   <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -146,7 +146,7 @@ export default async function ServiceDetailPage({
         {/* 4. REQUEST A CONSULTATION CTA */}
         <section className="rounded-3xl bg-[var(--color-primary)] text-[var(--color-primary-fg)] p-7 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1.5 max-w-2xl">
-            <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl">
+            <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-2xl sm:text-3xl">
               Interested in {service.name}?
             </h2>
             <p className="text-sm text-white/85">

@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="space-y-3">
           <Link href="/" className="inline-flex items-center gap-2.5 rounded-xl py-1">
             <ThemeLogo alt="Accounting Lab Logo" className="h-12 w-auto object-contain" />
-            <span className="font-[family-name:var(--font-manrope)] font-extrabold text-xl tracking-tight leading-none">
+            <span className="font-[family-name:var(--font-jakarta)] font-extrabold text-xl tracking-tight leading-none">
               <span>Accounting</span>
               <span className="text-[var(--color-accent)]">Lab</span>
             </span>

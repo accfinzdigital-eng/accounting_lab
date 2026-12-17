@@ -26,6 +26,7 @@
 
 html,
 body {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-main);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -241,6 +242,6 @@ h4 {
     animation: none;
   }
 }
-.font-arimo {
-  font-family: var(--font-arimo), "Arimo", Arial, sans-serif;
+.font-jakarta {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", Arial, sans-serif;
 }
