@@ -7,12 +7,12 @@ import {
   Mail,
   Phone,
   Clock,
-  Globe,
   Send,
   CheckCircle2,
   AlertCircle,
   ArrowUpRight,
   CalendarCheck,
+  MessageCircle,
 } from "lucide-react";
 
 const contactDetails = [
@@ -29,15 +29,15 @@ const contactDetails = [
     icon: Mail,
   },
   {
-    label: "Phone",
-    value: "077 744 0265",
-    sub: "Call or WhatsApp during business hours",
+    label: "Phone & WhatsApp",
+    value: "070 112 8339 / 077 744 0265",
+    sub: "Call or message during business hours",
     icon: Phone,
   },
   {
     label: "Business Hours",
     value: "Mon – Fri, 9:00 AM – 5:30 PM",
-    sub: "Sri Lanka Standard Time (IST / +05:30)",
+    sub: "Sri Lanka Standard Time (+05:30)",
     icon: Clock,
   },
 ];
@@ -99,64 +99,95 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="space-y-14 py-12 pb-16 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto space-y-12">
-        {/* 1. HEADER SECTION */}
-        <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-11 space-y-5 animate-fade-up shadow-2xs">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-main)] text-xs font-medium text-[var(--text-muted)]">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]" />
-            <span>Contact Us • Accounting Lab</span>
-          </div>
+    <div className="relative pb-20 overflow-x-clip font-arimo">
+      {/* Blurred Small & Big Moving Action Circles Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
+      >
+        <div
+          style={{ animationDelay: "0s" }}
+          className="animate-orb-large absolute -top-16 -left-16 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[var(--color-accent)]/14 blur-3xl"
+        />
+        <div
+          style={{ animationDelay: "4s" }}
+          className="animate-orb-large absolute top-[45%] -right-20 w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full bg-[var(--color-secondary)]/14 blur-3xl"
+        />
+        <div
+          style={{ animationDelay: "2s" }}
+          className="animate-orb-small absolute top-36 right-[24%] w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[var(--color-accent)]/20 blur-2xl"
+        />
+        <div
+          style={{ animationDelay: "5s" }}
+          className="animate-orb-small absolute bottom-28 left-[14%] w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-[var(--color-secondary)]/20 blur-2xl"
+        />
+      </div>
 
-          <h1 className="font-[family-name:var(--font-manrope)] font-bold text-3xl sm:text-5xl leading-[1.12] tracking-tight max-w-3xl">
-            Get in Touch With Accounting Lab
-          </h1>
+      {/* 1. SIMPLE CENTERED HERO */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-14 pb-12 text-center animate-fade-up">
+        <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-3">
+          Contact • Accounting Lab
+        </p>
 
-          <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
-            Have a question about cloud bookkeeping, payroll management, financial reporting, or management accounts for your business? Send us a message or book a consultation.
-          </p>
+        <h1 className="font-[family-name:var(--font-jakarta)] font-extrabold text-4xl sm:text-5xl leading-[1.1] tracking-tight">
+          Get in Touch With{" "}
+          <span className="text-[var(--color-accent)]">Our Team.</span>
+        </h1>
 
-          <div className="pt-1 flex flex-wrap gap-3">
-            <Link
-              href="/consultation"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 hover:-translate-y-0.5 transition-all"
-            >
-              <CalendarCheck size={17} />
-              <span>Book a Consultation Instead</span>
-            </Link>
-            <a
-              href="https://web.facebook.com/AccountingLab/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] font-semibold text-sm hover:border-[var(--color-accent)]/60 transition-colors"
-            >
-              <Globe size={17} />
-              <span>Facebook Page</span>
-              <ArrowUpRight size={15} />
-            </a>
-          </div>
-        </section>
+        <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-xl mx-auto mt-4 leading-relaxed">
+          Have a question about bookkeeping, payroll, financial reporting, or cloud workflows? Send us a message or schedule a quick consultation.
+        </p>
 
-        {/* 2. CONTACT INFO CARDS + INQUIRY FORM */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-fade-up-delay-1">
-          {/* Left Column: Contact Information & AccFinz Note */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+        <div className="pt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/consultation"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 transition-opacity"
+          >
+            <CalendarCheck size={16} />
+            <span>Book a Consultation</span>
+          </Link>
+
+          <a
+            href="https://wa.me/94701128339"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/80 font-semibold text-sm hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
+          >
+            <MessageCircle size={16} />
+            <span>WhatsApp 070 112 8339</span>
+            <ArrowUpRight size={14} />
+          </a>
+        </div>
+      </section>
+
+      {/* 2. SIMPLE SPLIT: DIRECT CONTACT INFO + CLEAN INQUIRY FORM */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 border-t border-[var(--border-color)] animate-fade-up-delay-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 items-start">
+          {/* Left: Clean Hairline Contact Info (No Heavy Stacked Boxes) */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-1.5">
+              <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-xl sm:text-2xl">
+                Direct Contact Details
+              </h2>
+              <p className="text-sm text-[var(--text-muted)]">
+                Reach out directly via email, phone, or WhatsApp.
+              </p>
+            </div>
+
+            <div className="divide-y divide-[var(--border-color)] border-t border-b border-[var(--border-color)]">
               {contactDetails.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div
-                    key={item.label}
-                    className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5 flex items-start gap-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-accent)]/50 hover:shadow-sm"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] flex items-center justify-center text-[var(--color-accent)] shrink-0">
-                      <Icon size={18} />
-                    </div>
+                  <div key={item.label} className="py-4 flex items-start gap-3.5">
+                    <Icon
+                      size={18}
+                      className="text-[var(--color-accent)] shrink-0 mt-1"
+                    />
                     <div className="space-y-0.5">
                       <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                         {item.label}
                       </p>
-                      <p className="font-[family-name:var(--font-manrope)] font-bold text-sm sm:text-base">
+                      <p className="font-[family-name:var(--font-jakarta)] font-bold text-sm sm:text-base">
                         {item.value}
                       </p>
                       <p className="text-xs text-[var(--text-muted)]">{item.sub}</p>
@@ -166,40 +197,32 @@ export default function ContactPage() {
               })}
             </div>
 
-            <div className="rounded-2xl bg-[var(--color-primary)] text-white p-6 space-y-2 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-widest text-white/80">
-                Powered by AccFinz International Pvt Ltd
-              </p>
-              <h2 className="font-[family-name:var(--font-manrope)] font-bold text-lg">
-                Dedicated Virtual Finance Support
-              </h2>
-              <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-                Official contact channels, office address details, and response commitments are confirmed with the client prior to launch.
-              </p>
-            </div>
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              Accounting Lab operates as a virtual finance partner for startups and SMEs across Sri Lanka, powered by AccFinz International Pvt Ltd.
+            </p>
           </div>
 
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-9 space-y-6 shadow-2xs">
+          {/* Right: Simple Clean Contact Form */}
+          <div className="lg:col-span-7 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-main)]/90 backdrop-blur-xs p-6 sm:p-8 space-y-5">
             <div className="space-y-1">
-              <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl">
+              <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-xl sm:text-2xl">
                 Send Us a Message
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                Fill out the form below and we will get back to you regarding your inquiry.
+                Fill in your details below and we will respond promptly.
               </p>
             </div>
 
             {status === "success" && (
-              <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex items-start gap-3 text-sm">
-                <CheckCircle2 size={19} className="text-emerald-500 shrink-0 mt-0.5" />
+              <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex items-start gap-3 text-sm">
+                <CheckCircle2 size={18} className="text-emerald-500 shrink-0 mt-0.5" />
                 <span>{feedbackMsg}</span>
               </div>
             )}
 
             {status === "error" && (
-              <div className="rounded-2xl border border-red-500/40 bg-red-500/10 p-4 flex items-start gap-3 text-sm">
-                <AlertCircle size={19} className="text-red-500 shrink-0 mt-0.5" />
+              <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 flex items-start gap-3 text-sm">
+                <AlertCircle size={18} className="text-red-500 shrink-0 mt-0.5" />
                 <span>{feedbackMsg}</span>
               </div>
             )}
@@ -217,7 +240,7 @@ export default function ContactPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
 
@@ -232,7 +255,7 @@ export default function ContactPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.lk"
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
               </div>
@@ -247,8 +270,8 @@ export default function ContactPage() {
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+94 7X XXX XXXX"
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    placeholder="070 112 8339"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
 
@@ -262,7 +285,7 @@ export default function ContactPage() {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Your business name"
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
               </div>
@@ -278,7 +301,7 @@ export default function ContactPage() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="How can we help your business?"
-                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                 />
               </div>
 
@@ -288,27 +311,27 @@ export default function ContactPage() {
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={5}
+                  rows={4}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share details about your bookkeeping, payroll, reporting, or general question..."
-                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors resize-y"
+                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors resize-y"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 hover:-translate-y-0.5 disabled:opacity-60 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 disabled:opacity-60 transition-opacity cursor-pointer"
               >
-                <Send size={16} />
+                <Send size={15} />
                 <span>{submitting ? "Sending Message..." : "Send Message"}</span>
               </button>
             </form>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

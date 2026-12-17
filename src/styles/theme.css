@@ -1,25 +1,246 @@
-﻿:root {
-  /* Light Theme - Crisp Corporate Slate & Navy */
-  --bg-main: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --color-primary: #0F2942;
-  --color-secondary: #1E4E68;
-  --color-accent: #EA580C;
-  --color-highlight: #FEF3C7;
-  --text-main: #0F172A;
+:root {
+  --bg-main: #ffffff;
+  --bg-card: #f1f5f9;
+  --text-main: #0b2545;
   --text-muted: #475569;
-  --border-color: #E2E8F0;
+  --border-color: #cbd5e1;
+  --color-primary: #0b2545;
+  --color-primary-fg: #ffffff;
+  --color-secondary: #1e40af;
+  --color-accent: #f97316;
+  --font-manrope: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.dark {
-  /* Dark Theme - Deep Midnight Navy & Fintech Amber */
-  --bg-main: #090E17;
-  --bg-card: #111A2B;
-  --color-primary: #1E3A5F;
-  --color-secondary: #2B547E;
-  --color-accent: #F97316;
-  --color-highlight: #1E293B;
-  --text-main: #F1F5F9;
-  --text-muted: #94A3B8;
-  --border-color: #1E293B;
+.dark,
+[data-theme="dark"] {
+  --bg-main: #000000;
+  --bg-card: #1c1f26;
+  --text-main: #ffffff;
+  --text-muted: #cbd5e1;
+  --border-color: #3a3f4b;
+  --color-primary: #ffffff;
+  --color-primary-fg: #000000;
+  --color-secondary: #fb923c;
+  --color-accent: #f97316;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeUpPremier {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloatPremier {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpPremier 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUpPremier 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUpPremier 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloatPremier 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-gentle-float {
+    animation: none;
+  }
+}
+
+/* Opposite surface contrast in dark mode */
+.dark [class*="bg-[var(--bg-main)]"],
+[data-theme="dark"] [class*="bg-[var(--bg-main)]"] {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.dark [class*="bg-[var(--bg-card)]"],
+[data-theme="dark"] [class*="bg-[var(--bg-card)]"] {
+  background-color: var(--bg-card);
+  color: #ffffff;
+  border-color: var(--border-color);
+}
+
+.dark [class*="bg-[var(--bg-card)]"] h1,
+.dark [class*="bg-[var(--bg-card)]"] h2,
+.dark [class*="bg-[var(--bg-card)]"] h3,
+.dark [class*="bg-[var(--bg-card)]"] h4,
+[data-theme="dark"] [class*="bg-[var(--bg-card)]"] h1,
+[data-theme="dark"] [class*="bg-[var(--bg-card)]"] h2,
+[data-theme="dark"] [class*="bg-[var(--bg-card)]"] h3,
+[data-theme="dark"] [class*="bg-[var(--bg-card)]"] h4 {
+  color: #ffffff;
+}
+
+.dark [class*="bg-[var(--bg-card)]"] [class*="text-[var(--text-muted)]"],
+[data-theme="dark"] [class*="bg-[var(--bg-card)]"] [class*="text-[var(--text-muted)]"] {
+  color: #cbd5e1;
+}
+
+/* Keep button/badge/link text readable on dark cards */
+.dark [class*="bg-[var(--bg-card)]"] .text-white,
+[data-theme="dark"] [class*="bg-[var(--bg-card)]"] .text-white {
+  color: #ffffff;
+}
+
+.dark [class*="bg-[var(--color-primary)]"],
+[data-theme="dark"] [class*="bg-[var(--color-primary)]"] {
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+}
+@keyframes financeDriftSlow {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0px, -10px, 0px) rotate(1.5deg);
+  }
+}
+
+.animate-finance-drift {
+  animation: financeDriftSlow 9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-finance-drift {
+    animation: none;
+  }
+}
+@keyframes actionCoinRise {
+  0% {
+    transform: translate3d(0px, 24px, 0px) scale(0.95) rotate(-4deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.08;
+  }
+  80% {
+    opacity: 0.08;
+  }
+  100% {
+    transform: translate3d(14px, -36px, 0px) scale(1.04) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes actionPulseSoft {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.05;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.11;
+  }
+}
+
+@keyframes actionBarBounce {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.06;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.12;
+  }
+}
+
+.animate-action-coin {
+  animation: actionCoinRise 7.5s linear infinite;
+}
+
+.animate-action-pulse {
+  animation: actionPulseSoft 4.2s ease-in-out infinite;
+}
+
+.animate-action-bar {
+  transform-origin: bottom;
+  animation: actionBarBounce 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-action-coin,
+  .animate-action-pulse,
+  .animate-action-bar {
+    animation: none;
+  }
+}
+@keyframes orbFloatLarge {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate3d(28px, -22px, 0px) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-18px, 16px, 0px) scale(0.95);
+  }
+}
+
+@keyframes orbFloatSmall {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, -28px, 0px) scale(1.14);
+  }
+}
+
+.animate-orb-large {
+  animation: orbFloatLarge 14s ease-in-out infinite;
+}
+
+.animate-orb-small {
+  animation: orbFloatSmall 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-large,
+  .animate-orb-small {
+    animation: none;
+  }
+}
+.font-arimo {
+  font-family: var(--font-arimo), "Arimo", Arial, sans-serif;
 }

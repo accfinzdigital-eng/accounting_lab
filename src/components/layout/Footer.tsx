@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Globe, MessageCircle } from 'lucide-react';
+import ThemeLogo from '@/components/ui/ThemeLogo';
 
 export const SOCIAL_LINKS = {
   facebook: 'https://web.facebook.com/AccountingLab/',
@@ -8,15 +9,15 @@ export const SOCIAL_LINKS = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[var(--border-color)] bg-[var(--bg-card)] pt-14 pb-8 mt-16">
+    <footer className="border-t border-[var(--border-color)] bg-[var(--bg-card)] pt-14 pb-8 mt-16 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-[var(--border-color)]">
         <div className="space-y-3">
-          <Link href="/" className="inline-flex items-center rounded-xl bg-white px-3 py-2 border border-[var(--border-color)]">
-            <img
-              src="/images/logo.png"
-              alt="Accounting Lab Logo"
-              className="h-11 w-auto object-contain"
-            />
+          <Link href="/" className="inline-flex items-center gap-2.5 rounded-xl py-1">
+            <ThemeLogo alt="Accounting Lab Logo" className="h-12 w-auto object-contain" />
+            <span className="font-[family-name:var(--font-manrope)] font-extrabold text-xl tracking-tight leading-none">
+              <span>Accounting</span>
+              <span className="text-[var(--color-accent)]">Lab</span>
+            </span>
           </Link>
           <p className="text-xs text-[var(--text-muted)]">Powered by AccFinz International Pvt Ltd</p>
           <p className="text-sm text-[var(--text-muted)] leading-relaxed">
@@ -74,7 +75,7 @@ export default function Footer() {
           <p className="text-sm text-[var(--text-muted)]">accfinz.digital@gmail.com</p>
           <Link
             href="/consultation"
-            className="inline-block mt-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--color-primary)] text-white hover:opacity-95 transition"
+            className="inline-block mt-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--color-primary)] text-[var(--color-primary-fg)] hover:opacity-95 transition"
           >
             Request a Consultation
           </Link>

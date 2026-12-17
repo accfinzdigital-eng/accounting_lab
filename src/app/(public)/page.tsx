@@ -1,371 +1,317 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import {
   ArrowUpRight,
   ArrowRight,
-  CheckCircle2,
-  Quote,
-  PhoneCall,
+  MessageCircle,
+  Sparkles,
 } from "lucide-react";
 
-const solutionCards = [
+const servicesList = [
   {
+    num: "01",
     title: "Bookkeeping",
-    desc: "Daily transaction recording, income & expense tracking, and organized financial records.",
+    detail: "Daily transaction recording, bank reconciliation, and organized cloud ledgers.",
     href: "/services/bookkeeping",
   },
   {
+    num: "02",
     title: "Payroll Management",
-    desc: "Employee payroll calculations, salary processing support, and structured payroll records.",
+    detail: "Accurate salary calculations, deductions, and structured monthly payroll schedules.",
     href: "/services/payroll-management",
   },
   {
+    num: "03",
     title: "Financial Reporting",
-    desc: "Profit & Loss, Balance Sheet, Cash Flow reports, and clear performance summaries.",
+    detail: "Monthly Profit & Loss, Balance Sheet, and Cash Flow statements with clear clarity.",
     href: "/services/financial-reporting",
   },
-];
-
-const pillars = [
   {
-    title: "Experienced & Reliable",
-    desc: "Structured financial support backed by AccFinz International Pvt Ltd.",
+    num: "04",
+    title: "Management Accounts",
+    detail: "Margin tracking, cost trends, and practical insights for smarter business decisions.",
+    href: "/services/management-accounts",
   },
   {
-    title: "Personalized Approach",
-    desc: "Tailored accounting and reporting workflows for Sri Lankan startups & SMEs.",
-  },
-  {
-    title: "Stress-Free Management",
-    desc: "Organized records and monthly visibility so you can focus on growth.",
+    num: "05",
+    title: "Cloud Accounting Support",
+    detail: "Smooth cloud setup and ongoing remote finance support tailored for your team.",
+    href: "/services/cloud-accounting-support",
   },
 ];
 
-const industryHighlights = [
+const steps = [
   {
-    name: "Startups & Entrepreneurs",
-    desc: "Lean cloud accounting, expense clarity, and structured financial foundations.",
+    code: "STEP 01",
+    title: "Initial Consultation & Assessment",
+    desc: "We understand your business stage, current records, and monthly reporting goals.",
   },
   {
-    name: "Small & Medium Enterprises",
-    desc: "Consistent bookkeeping, payroll support, and monthly financial reporting.",
+    code: "STEP 02",
+    title: "Cloud Structure & Onboarding",
+    desc: "We set up clean workflows, chart of accounts, and document sharing without disruption.",
   },
   {
-    name: "Retail, Hospitality & Services",
-    desc: "Practical cash flow tracking, vendor/revenue records, and management accounts.",
+    code: "STEP 03",
+    title: "Ongoing Virtual Finance",
+    desc: "Consistent monthly bookkeeping, payroll, and reports delivered online across Sri Lanka.",
   },
 ];
 
-const processSteps = [
-  "01. Initial Consultation",
-  "02. Business Assessment",
-  "03. Onboarding",
-  "04. Accounting Setup",
-  "05. Ongoing Financial Support",
-];
-
-const testimonials = [
-  {
-    quote:
-      "Accounting Lab gave our growing team clear monthly numbers without the overhead of a full-time finance department.",
-    client: "Kasun Perera",
-    business: "LankaTech Solutions (Pvt) Ltd",
-  },
-  {
-    quote:
-      "Their structured bookkeeping and timely reporting helped us stay organized while focusing on expanding our operations.",
-    client: "Nethmi Silva",
-    business: "Ceylon Craft Retail",
-  },
+const industries = [
+  "Startups & Entrepreneurs",
+  "Small & Medium Enterprises",
+  "Retail & E-Commerce",
+  "Hospitality & Services",
+  "Trading & Agencies",
 ];
 
 export default function HomePage() {
   return (
-    <div className="space-y-16 pb-12">
-      {/* 1. HERO SECTION */}
-      <section className="pt-10 pb-12 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-6 animate-fade-up">
-            <h1 className="font-[family-name:var(--font-manrope)] font-bold text-4xl sm:text-5xl leading-[1.1] tracking-tight">
-              Your Virtual Finance Department.
-            </h1>
-            <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-xl leading-relaxed">
-              Reliable cloud accounting, bookkeeping, payroll management, and financial reporting for startups and SMEs across Sri Lanka.
-            </p>
+    <div className="relative pb-20 overflow-x-clip">
+      {/* Blurred Small & Big Moving Action Circles Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
+      >
+        {/* Big Blurred Circles */}
+        <div
+          style={{ animationDelay: "0s" }}
+          className="animate-orb-large absolute -top-16 -left-16 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[var(--color-accent)]/14 blur-3xl"
+        />
+        <div
+          style={{ animationDelay: "4s" }}
+          className="animate-orb-large absolute top-[42%] -right-20 w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full bg-[var(--color-secondary)]/14 blur-3xl"
+        />
+        <div
+          style={{ animationDelay: "7s" }}
+          className="animate-orb-large absolute -bottom-24 left-[22%] w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[var(--color-accent)]/12 blur-3xl"
+        />
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-xs transition-transform duration-300 hover:-translate-y-0.5">
-                <span className="font-bold text-sm text-[var(--color-accent)]">SME &amp; Startup</span>
-                <span className="text-[var(--text-muted)]">Focused in Sri Lanka</span>
-              </div>
+        {/* Small Blurred Action Circles */}
+        <div
+          style={{ animationDelay: "1s" }}
+          className="animate-orb-small absolute top-36 right-[28%] w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[var(--color-accent)]/20 blur-2xl"
+        />
+        <div
+          style={{ animationDelay: "3.5s" }}
+          className="animate-orb-small absolute top-[58%] left-[12%] w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-[var(--color-secondary)]/20 blur-2xl"
+        />
+        <div
+          style={{ animationDelay: "5.5s" }}
+          className="animate-orb-small absolute bottom-32 right-[18%] w-28 h-28 sm:w-40 sm:h-40 rounded-full bg-[var(--color-accent)]/18 blur-2xl"
+        />
+      </div>
 
+      {/* 1. HERO: CENTERED EDITORIAL HEADLINE & CTA (NO CARTOON IMAGE) */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 text-center">
+        <div className="space-y-6 animate-fade-up flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--color-accent)]">
+            <Sparkles size={14} />
+            <span>AccountingLab • Colombo &amp; All-Island Online</span>
+          </div>
+
+          <h1 className="font-[family-name:var(--font-jakarta)] font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight max-w-4xl mx-auto">
+            Your Virtual Finance{" "}
+            <span className="text-[var(--color-accent)]">Department.</span>
+          </h1>
+
+          <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-2xl mx-auto leading-relaxed">
+            Modern cloud accounting, bookkeeping, payroll management, and financial reporting—built so founders and SMEs across Sri Lanka can focus on growth.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <Link
+              href="/consultation"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <span>Book a Consultation</span>
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+
+            <a
+              href="https://wa.me/94777440265"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/70 backdrop-blur-xs font-semibold text-sm hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors duration-200"
+            >
+              <MessageCircle size={17} />
+              <span>WhatsApp 077 744 0265</span>
+            </a>
+          </div>
+
+          {/* Centered Hairline Metrics */}
+          <div className="pt-8 mt-2 border-t border-[var(--border-color)] grid grid-cols-3 gap-8 sm:gap-14 max-w-xl w-full">
+            <div>
+              <p className="font-[family-name:var(--font-jakarta)] font-extrabold text-2xl sm:text-3xl tabular-nums">
+                100%
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)]">Cloud Workflow</p>
+            </div>
+            <div>
+              <p className="font-[family-name:var(--font-jakarta)] font-extrabold text-2xl sm:text-3xl text-[var(--color-accent)] tabular-nums">
+                All-Island
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)]">Remote Support</p>
+            </div>
+            <div>
+              <p className="font-[family-name:var(--font-jakarta)] font-extrabold text-2xl sm:text-3xl tabular-nums">
+                Monthly
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)]">Clear Reporting</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. SERVICES PATTERN: OUTER BOX WITH KUTTY INNER BOXES */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 animate-fade-up-delay-2">
+        <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-main)] p-6 sm:p-10 space-y-8 shadow-xs">
+          {/* Outer Box Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--border-color)]">
+            <div className="space-y-1.5 max-w-xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)]">
+                Core Capabilities
+              </p>
+              <h2 className="font-[family-name:var(--font-jakarta)] font-extrabold text-2xl sm:text-4xl tracking-tight text-[var(--text-main)]">
+                Structured Accounting Without Heavy Overhead
+              </h2>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-main)] hover:text-[var(--color-accent)] transition-colors shrink-0"
+            >
+              <span>All Services</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          {/* Kutty Kutty Inner Boxes */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {servicesList.map((item) => (
               <Link
-                href="/consultation"
-                aria-label="Get a Consultation"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+                key={item.num}
+                href={item.href}
+                className="group rounded-2xl border border-[var(--border-color)] bg-[var(--bg-main)] text-[var(--text-main)] p-5 flex flex-col justify-between gap-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-md"
               >
-                <span>Consult Now</span>
-                <ArrowUpRight size={18} />
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[var(--color-accent)]/15 text-[var(--color-accent)] font-[family-name:var(--font-jakarta)] font-extrabold text-xs tabular-nums">
+                      {item.num}
+                    </span>
+                    <ArrowRight
+                      size={16}
+                      className="text-[var(--color-accent)] transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </div>
+
+                  <h3 className="font-[family-name:var(--font-jakarta)] font-bold text-lg text-[var(--text-main)] group-hover:text-[var(--color-accent)] transition-colors">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                    {item.detail}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. HOW IT WORKS: ASYMMETRIC EDITORIAL FLOW */}
+      <section className="border-t border-[var(--border-color)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
+            <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)]">
+              How AccountingLab Works
+            </p>
+            <h2 className="font-[family-name:var(--font-manrope)] font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight">
+              Calm, Organized Numbers Every Single Month
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+              Backed by structured financial processes and responsive communication, we help startups and SMEs stay organized from day one.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent)] hover:underline"
+              >
+                <span>About AccountingLab</span>
+                <ArrowRight size={15} />
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-6 animate-fade-up-delay-1">
-            <div className="animate-gentle-float rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-7 shadow-sm space-y-5">
-              <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
-                <div>
-                  <p className="text-xs text-[var(--text-muted)]">Accounting Lab • Sri Lanka</p>
-                  <p className="font-[family-name:var(--font-manrope)] font-bold text-lg">
-                    Cloud Accounting &amp; Bookkeeping
-                  </p>
-                </div>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--color-accent)]/15 text-[var(--color-accent)]">
-                  Virtual Finance
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] p-4 space-y-1 transition-colors hover:border-[var(--color-accent)]/50">
-                  <p className="text-xs text-[var(--text-muted)]">Core Scope</p>
-                  <p className="font-[family-name:var(--font-manrope)] font-bold text-base">
-                    Bookkeeping, Payroll &amp; Reports
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] p-4 space-y-1 transition-colors hover:border-[var(--color-accent)]/50">
-                  <p className="text-xs text-[var(--text-muted)]">Backed By</p>
-                  <p className="font-[family-name:var(--font-manrope)] font-bold text-base">
-                    AccFinz International Pvt Ltd
-                  </p>
-                </div>
-              </div>
-
-              <div className="rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] p-4 flex items-center justify-between gap-3">
-                <span className="text-xs text-[var(--text-muted)]">
-                  Management Accounts &amp; Cloud Accounting Support
-                </span>
-                <Link
-                  href="/services"
-                  className="text-xs font-semibold text-[var(--color-accent)] inline-flex items-center gap-1 shrink-0 hover:gap-1.5 transition-all"
-                >
-                  All 5 Services <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. DEEP BAND: COMPREHENSIVE ACCOUNTING SOLUTIONS */}
-      <section className="px-4 sm:px-6 animate-fade-up-delay-2">
-        <div className="max-w-6xl mx-auto rounded-3xl bg-[var(--color-primary)] text-white p-7 sm:p-10 space-y-8 shadow-sm">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl">
-              Comprehensive Accounting Solutions
-            </h2>
-            <p className="text-sm text-white/80">
-              Trusted financial support to keep your business records clear, organized, and stress-free.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {solutionCards.map((card) => (
+          <div className="lg:col-span-7 space-y-8">
+            {steps.map((s) => (
               <div
-                key={card.title}
-                className="group rounded-2xl bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-color)] p-6 flex flex-col justify-between space-y-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                key={s.code}
+                className="border-l-2 border-[var(--color-accent)] pl-6 py-1 space-y-1.5 transition-all duration-300 hover:pl-7"
               >
-                <div className="space-y-2.5 text-center">
-                  <h3 className="font-[family-name:var(--font-manrope)] font-bold text-lg">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
-                <div className="text-center">
-                  <Link
-                    href={card.href}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--color-primary)] text-white hover:opacity-95 transition"
-                  >
-                    Learn More <ArrowRight size={13} />
-                  </Link>
-                </div>
+                <span className="text-xs font-bold tracking-widest text-[var(--color-accent)]">
+                  {s.code}
+                </span>
+                <h3 className="font-[family-name:var(--font-manrope)] font-bold text-xl">
+                  {s.title}
+                </h3>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">{s.desc}</p>
               </div>
             ))}
 
-            <div className="group rounded-2xl bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-color)] p-6 flex flex-col justify-between space-y-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-              <div className="space-y-2.5 text-center">
-                <h3 className="font-[family-name:var(--font-manrope)] font-bold text-lg">
-                  Management Accounts &amp; Cloud Setup
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                  Monthly performance insights, cloud workflows, and a tailored consultation for your business.
-                </p>
-              </div>
-              <div className="flex justify-center">
-                <Link
-                  href="/consultation"
-                  aria-label="Get a Consultation"
-                  className="inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-[var(--color-accent)] text-white font-semibold text-xs hover:opacity-95 transition-transform duration-200 group-hover:scale-105"
-                >
-                  <ArrowUpRight size={18} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. YOUR TRUSTED ACCOUNTING PARTNER */}
-      <section className="py-4 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 sm:p-7 space-y-4 transition-all duration-300 hover:shadow-md">
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)]">
-                Powered by AccFinz International Pvt Ltd
+            {/* Inline Industry Strip */}
+            <div className="pt-6 border-t border-[var(--border-color)] space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
+                Industries We Serve
               </p>
-              <h3 className="font-[family-name:var(--font-manrope)] font-bold text-2xl">
-                Built for Startups &amp; SMEs Across Sri Lanka
-              </h3>
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                From daily bookkeeping and payroll calculations to financial reporting and management accounts, we act as your dependable virtual finance department.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-2">
-                {processSteps.slice(0, 3).map((st) => (
-                  <span
-                    key={st}
-                    className="text-xs px-3 py-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)]"
-                  >
-                    {st}
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+                {industries.map((ind) => (
+                  <span key={ind} className="inline-flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]" />
+                    {ind}
                   </span>
                 ))}
               </div>
             </div>
           </div>
-
-          <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-3">
-              <h2 className="font-[family-name:var(--font-manrope)] font-bold text-3xl sm:text-4xl">
-                Your Trusted Accounting Partner
-              </h2>
-              <p className="text-base font-medium text-[var(--text-muted)]">
-                Structured, cloud-enabled, and practical—we help business owners stay on top of their numbers.
-              </p>
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                Accounting Lab brings organized financial record keeping, timely reporting, and clear communication together so founders and managers can make confident operational decisions without heavy internal overhead.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {pillars.map((p) => (
-                <div
-                  key={p.title}
-                  className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 space-y-1.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-accent)]/50"
-                >
-                  <h3 className="font-[family-name:var(--font-manrope)] font-bold text-sm">
-                    {p.title}
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">{p.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-1">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:gap-2.5 transition-all"
-              >
-                Read More About Us <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* 4. DEEP BAND: HOW IT WORKS & INDUSTRIES WE SERVE */}
-      <section className="px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto rounded-3xl bg-[var(--color-primary)] text-white p-7 sm:p-10 space-y-8 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl">
-                How We Support Your Business
+      {/* 4. EDITORIAL QUOTE + CLEAN CTA BAND */}
+      <section className="border-t border-[var(--border-color)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 space-y-14">
+          <blockquote className="max-w-3xl space-y-4">
+            <p className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl leading-snug tracking-tight">
+              &ldquo;AccountingLab gave our growing team clear monthly numbers and dependable bookkeeping without the overhead of an in-house finance department.&rdquo;
+            </p>
+            <footer className="text-sm text-[var(--text-muted)]">
+              <span className="font-semibold text-[var(--text-main)]">Kasun Perera</span> • LankaTech Solutions (Pvt) Ltd
+            </footer>
+          </blockquote>
+
+          <div className="rounded-2xl bg-[var(--color-primary)] text-[var(--color-primary-fg)] px-7 py-10 sm:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <h2 className="font-[family-name:var(--font-manrope)] font-extrabold text-2xl sm:text-3xl">
+                Ready to simplify your business finances?
               </h2>
-              <p className="text-sm text-white/80">
-                A clear onboarding flow across Startups, SMEs, Retail, Hospitality, and Service Providers.
+              <p className="text-sm opacity-85">
+                Start with a conversation—online across Sri Lanka or connected with our Colombo team.
               </p>
             </div>
+
             <Link
               href="/consultation"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#0F172A] font-semibold text-xs sm:text-sm shrink-0 hover:-translate-y-0.5 transition-transform"
+              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[var(--color-accent)] text-white font-semibold text-sm shrink-0 hover:opacity-95 hover:-translate-y-0.5 transition-all duration-300"
             >
-              Get in Touch <ArrowUpRight size={16} />
+              <span>Get a Free Consultation</span>
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </Link>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {processSteps.map((step) => (
-              <div
-                key={step}
-                className="rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-xs sm:text-sm font-medium transition-colors hover:bg-white/15"
-              >
-                {step}
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
-            {industryHighlights.map((ind) => (
-              <div
-                key={ind.name}
-                className="rounded-2xl bg-[var(--bg-card)] text-[var(--text-main)] border border-[var(--border-color)] p-6 space-y-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-              >
-                <div className="flex items-center gap-2 text-[var(--color-accent)]">
-                  <CheckCircle2 size={18} />
-                  <h3 className="font-[family-name:var(--font-manrope)] font-bold text-base text-[var(--text-main)]">
-                    {ind.name}
-                  </h3>
-                </div>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                  {ind.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. CLIENT TESTIMONIALS & FINAL CTA */}
-      <section className="px-4 sm:px-6 space-y-10">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-          {testimonials.map((t) => (
-            <div
-              key={t.client}
-              className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 space-y-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <Quote size={22} className="text-[var(--color-accent)]" />
-              <p className="text-sm sm:text-base leading-relaxed">“{t.quote}”</p>
-              <div className="pt-2 border-t border-[var(--border-color)]">
-                <p className="font-semibold text-sm">{t.client}</p>
-                <p className="text-xs text-[var(--text-muted)]">{t.business}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-2xl">
-            <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl">
-              Ready to Simplify Your Business Finances?
-            </h2>
-            <p className="text-sm text-[var(--text-muted)]">
-              Book a consultation with Accounting Lab to discuss your bookkeeping, payroll, and reporting needs.
-            </p>
-          </div>
-          <Link
-            href="/consultation"
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 hover:-translate-y-0.5 transition-all"
-          >
-            <PhoneCall size={16} />
-            <span>Get a Consultation</span>
-          </Link>
         </div>
       </section>
     </div>

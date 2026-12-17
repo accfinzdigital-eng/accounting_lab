@@ -144,7 +144,7 @@ export default async function ServiceDetailPage({
         </section>
 
         {/* 4. REQUEST A CONSULTATION CTA */}
-        <section className="rounded-3xl bg-[var(--color-primary)] text-white p-7 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
+        <section className="rounded-3xl bg-[var(--color-primary)] text-[var(--color-primary-fg)] p-7 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1.5 max-w-2xl">
             <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl">
               Interested in {service.name}?

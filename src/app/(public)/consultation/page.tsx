@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect, FormEvent, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
@@ -8,10 +8,8 @@ import {
   CheckCircle2,
   AlertCircle,
   Send,
-  ShieldCheck,
-  Clock,
-  Sparkles,
   ArrowRight,
+  Mail,
 } from "lucide-react";
 
 const serviceOptions = [
@@ -43,17 +41,17 @@ const nextSteps = [
   {
     step: "01",
     title: "We Review Your Details",
-    desc: "We look at your service selection, industry context, and current finance setup.",
+    desc: "We check your service selection, industry context, and current finance setup.",
   },
   {
     step: "02",
     title: "Consultation & Assessment",
-    desc: "We discuss your needs and identify practical accounting & workflow improvements.",
+    desc: "We discuss practical accounting, payroll, or cloud workflow improvements.",
   },
   {
     step: "03",
     title: "Tailored Onboarding Plan",
-    desc: "We outline a clear scope, onboarding steps, and monthly support rhythm.",
+    desc: "We outline a clear monthly scope and onboarding rhythm for your team.",
   },
 ];
 
@@ -131,67 +129,90 @@ function ConsultationFormContent() {
   }
 
   return (
-    <div className="space-y-14 py-12 pb-16 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto space-y-12">
-        {/* 1. HERO HEADER */}
-        <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-11 space-y-5 animate-fade-up shadow-2xs">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-main)] text-xs font-medium text-[var(--text-muted)]">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]" />
-            <span>Consultation Request • Accounting Lab</span>
-          </div>
+    <div className="relative pb-20 overflow-x-clip font-arimo">
+      {/* Blurred Small & Big Moving Action Circles Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
+      >
+        <div
+          style={{ animationDelay: "0s" }}
+          className="animate-orb-large absolute -top-16 -left-16 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[var(--color-accent)]/14 blur-3xl"
+        />
+        <div
+          style={{ animationDelay: "4s" }}
+          className="animate-orb-large absolute top-[45%] -right-20 w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full bg-[var(--color-secondary)]/14 blur-3xl"
+        />
+        <div
+          style={{ animationDelay: "2s" }}
+          className="animate-orb-small absolute top-36 right-[24%] w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[var(--color-accent)]/20 blur-2xl"
+        />
+        <div
+          style={{ animationDelay: "5s" }}
+          className="animate-orb-small absolute bottom-28 left-[14%] w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-[var(--color-secondary)]/20 blur-2xl"
+        />
+      </div>
 
-          <h1 className="font-[family-name:var(--font-manrope)] font-bold text-3xl sm:text-5xl leading-[1.12] tracking-tight max-w-3xl">
-            Request a Consultation for Your Business
-          </h1>
+      {/* 1. SIMPLE CENTERED HERO */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-14 pb-12 text-center animate-fade-up">
+        <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-3">
+          Consultation • Accounting Lab
+        </p>
 
-          <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
-            Tell us about your business, current bookkeeping or payroll setup, and what you want to achieve. We will recommend a practical virtual finance setup for your startup or SME in Sri Lanka.
-          </p>
+        <h1 className="font-[family-name:var(--font-jakarta)] font-extrabold text-4xl sm:text-5xl leading-[1.1] tracking-tight">
+          Request a Consultation for{" "}
+          <span className="text-[var(--color-accent)]">Your Business.</span>
+        </h1>
 
-          <div className="pt-1 flex flex-wrap gap-3">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] font-semibold text-sm hover:border-[var(--color-accent)]/60 transition-colors"
-            >
-              <span>Review Services First</span>
-              <ArrowRight size={15} />
-            </Link>
-            <Link
-              href="/how-it-works"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] font-semibold text-sm hover:border-[var(--color-accent)]/60 transition-colors"
-            >
-              <span>See 5-Step Process</span>
-            </Link>
-          </div>
-        </section>
+        <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-xl mx-auto mt-4 leading-relaxed">
+          Share your business stage, service needs, and current setup so we can recommend a clean virtual finance workflow in Sri Lanka.
+        </p>
 
-        {/* 2. FORM + SIDEBAR GUIDANCE */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-fade-up-delay-1">
-          {/* Left Column: Consultation Form */}
-          <div className="lg:col-span-7 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-9 space-y-6 shadow-2xs">
+        <div className="pt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/80 font-semibold text-sm hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
+          >
+            <span>Explore Services</span>
+            <ArrowRight size={15} />
+          </Link>
+          <Link
+            href="/how-it-works"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/80 font-semibold text-sm hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
+          >
+            <span>How It Works</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 2. SIMPLE SPLIT: CONSULTATION FORM + CLEAN HAIRLINE STEPS */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 border-t border-[var(--border-color)] animate-fade-up-delay-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 items-start">
+          {/* Left: Clean Consultation Form */}
+          <div className="lg:col-span-7 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-main)]/90 backdrop-blur-xs p-6 sm:p-8 space-y-5">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
                 <CalendarCheck size={15} />
-                <span>Consultation Details</span>
+                <span>Consultation Request</span>
               </div>
-              <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl sm:text-3xl">
+              <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-xl sm:text-2xl">
                 Tell Us About Your Requirements
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                Share a few details so we can prepare a focused, relevant conversation.
+                Fill in your details below and our team will reach out to schedule a session.
               </p>
             </div>
 
             {status === "success" && (
-              <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex items-start gap-3 text-sm">
-                <CheckCircle2 size={19} className="text-emerald-500 shrink-0 mt-0.5" />
+              <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex items-start gap-3 text-sm">
+                <CheckCircle2 size={18} className="text-emerald-500 shrink-0 mt-0.5" />
                 <span>{feedbackMsg}</span>
               </div>
             )}
 
             {status === "error" && (
-              <div className="rounded-2xl border border-red-500/40 bg-red-500/10 p-4 flex items-start gap-3 text-sm">
-                <AlertCircle size={19} className="text-red-500 shrink-0 mt-0.5" />
+              <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 flex items-start gap-3 text-sm">
+                <AlertCircle size={18} className="text-red-500 shrink-0 mt-0.5" />
                 <span>{feedbackMsg}</span>
               </div>
             )}
@@ -209,7 +230,7 @@ function ConsultationFormContent() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
 
@@ -224,7 +245,7 @@ function ConsultationFormContent() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.lk"
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
               </div>
@@ -240,8 +261,8 @@ function ConsultationFormContent() {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+94 7X XXX XXXX"
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    placeholder="070 112 8339"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
 
@@ -256,7 +277,7 @@ function ConsultationFormContent() {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Your business name"
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
               </div>
@@ -270,7 +291,7 @@ function ConsultationFormContent() {
                     id="consult-service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   >
                     {serviceOptions.map((srv) => (
                       <option key={srv} value={srv}>
@@ -288,7 +309,7 @@ function ConsultationFormContent() {
                     id="consult-industry"
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                   >
                     {industryOptions.map((ind) => (
                       <option key={ind} value={ind}>
@@ -307,7 +328,7 @@ function ConsultationFormContent() {
                   id="consult-stage"
                   value={businessStage}
                   onChange={(e) => setBusinessStage(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
+                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors"
                 >
                   {businessStages.map((stg) => (
                     <option key={stg} value={stg}>
@@ -327,82 +348,64 @@ function ConsultationFormContent() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Briefly share your current bookkeeping method, monthly payroll/reporting needs, or preferred contact time..."
-                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)] transition-colors resize-y"
+                  className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] px-4 py-2.5 text-sm outline-none focus:border-[var(--color-accent)] transition-colors resize-y"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 hover:-translate-y-0.5 disabled:opacity-60 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--color-accent)] text-white font-semibold text-sm hover:opacity-95 disabled:opacity-60 transition-opacity cursor-pointer"
               >
-                <Send size={16} />
+                <Send size={15} />
                 <span>{submitting ? "Submitting Request..." : "Request Consultation"}</span>
               </button>
             </form>
           </div>
 
-          {/* Right Column: What Happens Next */}
+          {/* Right: Simple Hairline Next Steps (No Heavy Stacked Boxes) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-[var(--color-primary)] text-white p-7 space-y-5 shadow-sm">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/80">
-                <Sparkles size={15} />
-                <span>What Happens Next</span>
-              </div>
-
-              <h2 className="font-[family-name:var(--font-manrope)] font-bold text-2xl">
-                Clear, No-Pressure Guidance
+            <div className="space-y-1.5">
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)]">
+                What Happens Next
+              </p>
+              <h2 className="font-[family-name:var(--font-jakarta)] font-bold text-xl sm:text-2xl">
+                Simple, Focused Guidance
               </h2>
-
-              <div className="space-y-4">
-                {nextSteps.map((item) => (
-                  <div
-                    key={item.step}
-                    className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1"
-                  >
-                    <p className="text-xs font-bold uppercase tracking-wider text-white/80">
-                      Step {item.step} • {item.title}
-                    </p>
-                    <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <p className="text-sm text-[var(--text-muted)]">
+                No complicated pitch—just a clear review of how we can support your finances.
+              </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 space-y-4">
-              <div className="flex items-start gap-3">
-                <ShieldCheck size={20} className="text-[var(--color-accent)] shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <h3 className="font-[family-name:var(--font-manrope)] font-bold text-base">
-                    Confidential &amp; Tailored Scope
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                    Powered by AccFinz International Pvt Ltd. Every consultation is scoped around your actual business stage, without one-size-fits-all clutter.
+            <div className="divide-y divide-[var(--border-color)] border-t border-b border-[var(--border-color)]">
+              {nextSteps.map((item) => (
+                <div key={item.step} className="py-4 space-y-1">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)] tabular-nums">
+                    Step {item.step} • {item.title}
+                  </p>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    {item.desc}
                   </p>
                 </div>
-              </div>
+              ))}
+            </div>
 
-              <div className="flex items-start gap-3 pt-2 border-t border-[var(--border-color)]">
-                <Clock size={20} className="text-[var(--color-accent)] shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <h3 className="font-[family-name:var(--font-manrope)] font-bold text-base">
-                    Prefer a General Message?
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                    Visit our{" "}
-                    <Link href="/contact" className="font-semibold text-[var(--color-accent)] hover:underline">
-                      Contact Us
-                    </Link>{" "}
-                    page or email <span className="font-medium text-[var(--text-main)]">accfinz.digital@gmail.com</span>.
-                  </p>
-                </div>
-              </div>
+            <div className="space-y-2 text-xs text-[var(--text-muted)] leading-relaxed">
+              <p className="flex items-center gap-2 font-medium text-[var(--text-main)]">
+                <Mail size={14} className="text-[var(--color-accent)]" />
+                <span>accfinz.digital@gmail.com</span>
+              </p>
+              <p>
+                Prefer sending a general question? Visit our{" "}
+                <Link href="/contact" className="font-semibold text-[var(--color-accent)] hover:underline">
+                  Contact page
+                </Link>{" "}
+                or call 070 112 8339.
+              </p>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -411,7 +414,7 @@ export default function ConsultationPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-6xl mx-auto py-16 px-4 sm:px-6 text-sm text-[var(--text-muted)]">
+        <div className="max-w-5xl mx-auto py-16 px-4 sm:px-6 text-sm text-[var(--text-muted)]">
           Loading consultation form...
         </div>
       }

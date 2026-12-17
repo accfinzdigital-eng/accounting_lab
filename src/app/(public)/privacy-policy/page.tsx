@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Shield, ArrowLeft, ArrowRight } from "lucide-react";
 
 const sections = [
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
         <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 sm:p-11 space-y-4 animate-fade-up shadow-2xs">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-main)] text-xs font-medium text-[var(--color-accent)]">
             <Shield size={14} />
-            <span>Privacy Policy â€¢ Accounting Lab</span>
+            <span>Privacy Policy • Accounting Lab</span>
           </div>
 
           <h1 className="font-[family-name:var(--font-manrope)] font-bold text-3xl sm:text-4xl tracking-tight">
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
           </h1>
 
           <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-            Accounting Lab (AccFinz International Pvt Ltd) â€¢ Last Updated: 2026
+            Accounting Lab (AccFinz International Pvt Ltd) • Last Updated: 2026
           </p>
 
           <p className="text-xs text-[var(--text-muted)] pt-2 border-t border-[var(--border-color)]">
